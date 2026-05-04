@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Nitesh</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600&display=swap" rel="stylesheet">
+
+<style>
+body{
+  margin:0;
+  font-family:'Poppins',sans-serif;
+}
+
+/* INTRO */
+#intro{
+  position:fixed;
+  width:100%;
+  height:100%;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+.bg{
+  position:absolute;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  z-index:-1;
+}
+
+#intro button{
+  padding:15px 25px;
+  font-size:20px;
+  border:none;
+  border-radius:10px;
+  background:#ff4d6d;
+  color:white;
+}
+
+/* MAIN */
+#main{
+  display:none;
+  background:url('https://static.vecteezy.com/system/resources/previews/041/417/779/non_2x/ai-generated-happy-happy-birthday-with-pink-roses-over-rustic-wood-background-photo.jpeg') no-repeat center/cover;
+  min-height:100vh;
+}
+
+/* TITLE */
+h1{
+  text-align:center;
+  margin-top:30px;
+  font-size:2.5em;
+  color:#00e5ff;
+  text-shadow:0 0 10px #00e5ff;
+}
+
+/* GRID */
+.gallery{
+  position:relative;
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:18px;
+  margin-top:40px;
+  padding-bottom:240px;
+  justify-items:center;
+}
+
+/* CARD */
+.card{
+  width:260px;
+  height:340px;
+  perspective:1000px;
+  border-radius:18px;
+  overflow:hidden;
+  position:relative;
+}
+
+/* CENTER BIG */
+.gallery .card:nth-child(2){
+  transform:scale(1.15);
+  z-index:2;
+}
+
+/* 4th DOWN */
+.card:nth-child(4){
+  position:absolute;
+  left:50%;
+  transform:translateX(-50%);
+  top:380px;
+}
+
+/* GLOW BORDER */
+.card::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  border-radius:18px;
+  padding:2px;
+  background:linear-gradient(45deg,#ff1744,#ffd600,#00e5ff,#7c4dff);
+
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite:xor;
+          mask-composite:exclude;
+}
+
+/* FLIP */
+.inner{
+  width:100%;
+  height:100%;
+  position:relative;
+  transform-style:preserve-3d;
+  transition:transform 0.8s ease;
+}
+
+.inner.flip{
+  transform:rotateY(180deg);
+}
+
+.front,.back{
+  position:absolute;
+  width:100%;
+  height:100%;
+  border-radius:18px;
+  backface-visibility:hidden;
+}
+
+.front{
+  background-size:cover;
+  background-position:center;
+}
+
+/* CAKE FIX */
+.front.cake{
+  background-size:contain;
+  background-color:#fff;
+}
+
+.back{
+  transform:rotateY(180deg);
+  background:linear-gradient(45deg,#ff3b2e,#ff7eb3);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:white;
+  text-align:center;
+}
+
+/* FINAL TEXT */
+#final{
+  position:absolute;
+  left:50%;
+  transform:translateX(-50%);
+  top:700px;
+  display:none;
+  font-size:26px;
+  width:70%;
+  text-align:center;
+  color:#ff4081;
+  text-shadow:0 0 8px #ff4081;
+}
+
+/* EXTRA TEXT */
+#extraText{
+  position:absolute;
+  left:50%;
+  transform:translateX(-50%);
+  top:750px;
+  font-size:22px;
+  color:#ffd600;
+  text-shadow:0 0 8px #ffd600;
+}
+
+/* MOBILE */
+@media (max-width:768px){
+
+  .gallery{
+    grid-template-columns:1fr;
+    gap:16px;
+    padding:20px 10px 40px;
+  }
+
+  .card,
+  .card:nth-child(4){
+    position:relative !important;
+    top:auto !important;
+    left:auto !important;
+    transform:none !important;
+  }
+
+  .card{
+    width:92%;
+    max-width:320px;
+    height:220px;
+  }
+
+  .gallery .card:nth-child(2){
+    transform:none !important;
+  }
+
+  #final,#extraText{
+    position:relative;
+    transform:none;
+    top:auto;
+    left:auto;
+    width:90%;
+    margin:15px auto;
+    text-align:center;
+  }
+
+  h1{
+    font-size:1.8em;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div id="intro">
+  <img src="intro.jpg" class="bg">
+  <button onclick="start()">🎁 Open Your Surprise</button>
+</div>
+
+<audio id="music" src="music.mp3" loop></audio>
+
+<div id="main">
+
+<h1 id="title"></h1>
+
+<div class="gallery">
+
+<div class="card"><div class="inner">
+<div class="front" style="background-image:url('photo1.jpg')"></div>
+<div class="back">💖 Happy Birthday Bhai Nitesh 💖</div>
+</div></div>
+
+<div class="card"><div class="inner">
+<div class="front cake" style="background-image:url('cake.png')"></div>
+<div class="back">🎂 Special Birthday Cake 🎂</div>
+</div></div>
+
+<div class="card"><div class="inner">
+<div class="front" style="background-image:url('photo2.jpg')"></div>
+<div class="back">🙏 Stay blessed always 🙏</div>
+</div></div>
+
+<div class="card"><div class="inner">
+<div class="front" style="background-image:url('photo3.jpg')"></div>
+<div class="back">💫 Achieve all dreams 💫</div>
+</div></div>
+
+<div id="final">❤️ You are not just a friend, You are my darling friend ❤️</div>
+<div id="extraText">🎉 Wishing you a day full of happiness and joy 🎉</div>
+
+</div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0"></script>
+
+<script>
+function start(){
+  document.getElementById("intro").style.display="none";
+  document.getElementById("main").style.display="block";
+  document.getElementById("music").play().catch(()=>{});
+
+  typeText("🎉 HAPPY BIRTHDAY BHAI NITESH 🎂");
+  autoFlip();
+  confetti({particleCount:150,spread:100});
+}
+
+function typeText(text){
+  let i=0, el=document.getElementById("title");
+  function t(){
+    if(i<text.length){
+      el.innerHTML+=text[i++];
+      setTimeout(t,40);
+    }
+  }
+  t();
+}
+
+function autoFlip(){
+  let cards=document.querySelectorAll(".inner");
+  let i=0;
+
+  function run(){
+    if(i>=cards.length){
+      document.getElementById("final").style.display="block";
+      document.getElementById("extraText").style.display="block";
+      return;
+    }
+
+    let c=cards[i];
+    c.classList.add("flip");
+
+    setTimeout(()=>{
+      c.classList.remove("flip");
+      setTimeout(()=>{i++; run();},800);
+    },2000);
+  }
+
+  run();
+}
+</script>
+
+</body>
+</html>
